@@ -1,0 +1,78 @@
+# Hello! Welcome to the class hierarchy!
+
+This is version 2 of this library. The issue was that it was written with the idea 
+in mind that a Vector of weights would be stored according to the starting neuron,
+but the weighted sums actually matter for the ending neuron. So, the new class 
+hierarchy will be constructed so that a Neuron has a "start weight" which are the
+weights leading outwards from the Neuron. Each Neuron will also have a "end weight"
+Vector which corresponds to the ones coming inwards from the previous Layer. one 
+thing to note about the start and end weights, is that the start weight for one 
+neuron will be the end weights of the next layer, so we need the starting and 
+ending weight vectors to reference the same value so that the multipliers change
+
+
+So, let's start with our Weights.
+## Weight class
+
+A weight class needs to carry multiple values
+* the actual weight
+* an index of the starting Neuron of the weight
+* an index of the ending Neuron of the weight
+
+The methods of the class should be
+* A setter for the weights multiplier, this should change all of the weights 
+because they reference the same value
+* A getter for the multiplier
+* a getter for the start index
+* a getter for the end index
+
+
+Next, we need to figure out a way to store the values
+I want to create a Vector class that I am able to extend in different classes to 
+create specialized Vector classes
+
+## Vector<T> - utility class
+
+a vector only has one instance variable:
+* vector, an arraylist of type T that stores the vector
+
+The vector class constructor will take a length and array of T to create the 
+arraylist In children classes, there will be overloaded constructors for 
+extra customizability
+
+The methods of the Vector class will be the regular arraylist methods so that
+the children classes can inherit it
+
+## WeightVector extends Vector<Weight>
+
+A class to handle vectors of weights!
+
+The methods of this class will be the same getter and setter methods of the Weight
+class, except with an index parameter to access the specific weight
+
+## Neuron
+
+The neuron has A LOT of instance variables
+
+* startWeights, a WeightVector for the weights going out of the Neuron
+* endWeights, a WeightVector for the weights going into the Neuron
+
+Methods:
+* getters and setters of each instance variables
+
+## Hidden Neuron extend Neuron
+
+instance variables added:
+* Z - unactivated value of weighted sum
+* A - activated value of weighted sum
+
+## OutputNeuron extends Neuron
+
+A Neuron with a constructor that sets the endWeights to null
+
+instance variables added:
+Input value
+
+## OutputNeuron extends HiddenNeuron
+
+A HiddenNeuron with a constructor that sets the startWeights to null
