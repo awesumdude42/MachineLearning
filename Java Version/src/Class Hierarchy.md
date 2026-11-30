@@ -28,8 +28,8 @@ because they reference the same value
 
 
 Next, we need to figure out a way to store the values
-I want to create a Vector class that I am able to extend in different classes to 
-create specialized Vector classes
+I want to create a Vector class that I am able to extend in different 
+c lasses to create specialized Vector classes
 
 ## Vector<T> - utility class
 
@@ -47,7 +47,8 @@ the children classes can inherit it
 
 A class to handle vectors of weights!
 
-The methods of this class will be the same getter and setter methods of the Weight
+The methods of this class will be the same getter and setter
+methods of the Weight
 class, except with an index parameter to access the specific weight
 
 ## Neuron
@@ -76,3 +77,15 @@ Input value
 ## OutputNeuron extends HiddenNeuron
 
 A HiddenNeuron with a constructor that sets the startWeights to null
+
+## WeightMatrix extends Vector<WeightVector>
+
+WeightMatrix is a Vector of Vectors! We will need it for weighted sums and matrix * Vector multiplication
+
+its methods will be the same as WeightVector, but factoring in the column index
+
+## StartNeuronVector extends Vector<StartNeuron>
+
+Vector for StartNeurons
+
+methods will be the same as regular StartNeurons
