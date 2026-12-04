@@ -36,3 +36,9 @@ in each individual layer.
 If time permits, I will try and make a brief visualization
 of my neural network class being trained on the MNIST database.
 
+## Implementation Examples
+
+here is an implementation example of the Java version. Changes can still be made, but this is the gist of it!
+
+<img width="846" height="735" alt="image" src="https://github.com/user-attachments/assets/4d09640f-4123-4617-bb06-e5ae18df95ce" />
+
