@@ -1,4 +1,4 @@
-package util;
+package activation;
 
 public class Activation {
 

@@ -1,4 +1,4 @@
-package util;
+package activation;
 
 public enum Activator{
     RELU,

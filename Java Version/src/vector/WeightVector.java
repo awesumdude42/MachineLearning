@@ -1,4 +1,6 @@
-import util.Vector;
+package vector;
+
+import weight.Weight;
 
 public class WeightVector extends Vector<Weight> {
     /**

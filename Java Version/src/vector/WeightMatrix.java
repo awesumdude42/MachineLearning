@@ -1,4 +1,4 @@
-import util.Vector;
+package vector;
 
 public class WeightMatrix extends Vector<WeightVector> {
     /**

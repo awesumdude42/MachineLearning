@@ -1,3 +1,5 @@
+package weight;
+
 public class Weight {
 
     private int startIndex;
@@ -43,7 +45,11 @@ public class Weight {
      * @return the end index of the Weight
      */
     public int getEnd(){
+
         return this.endIndex;
+
+
+
     }
 
 }

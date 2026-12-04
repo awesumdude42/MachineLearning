@@ -31,7 +31,7 @@ Next, we need to figure out a way to store the values
 I want to create a Vector class that I am able to extend in different 
 c lasses to create specialized Vector classes
 
-## Vector<T> - utility class
+## Vector<T>
 
 a vector only has one instance variable:
 * vector, an arraylist of type T that stores the vector
@@ -84,8 +84,29 @@ WeightMatrix is a Vector of Vectors! We will need it for weighted sums and matri
 
 its methods will be the same as WeightVector, but factoring in the column index
 
-## StartNeuronVector extends Vector<StartNeuron>
+## NeuronVector extends Vector<Neuron>
 
-Vector for StartNeurons
+Vector for Neurons
 
-methods will be the same as regular StartNeurons
+methods will be the same as regular Neurons
+
+## enum LayerType
+consists of 3 values in order to initialize Neurons correctly depending on the Neuron
+
+* Input
+* Hidden
+* Output
+
+## Layer
+
+Layer will be the second highest thing! it will have a few things. 
+
+instance variables:
+* startWeights, a WeightMatrix that consists of the every Neuron's start weights
+* endWeights, the same gist for endWeights
+* a NeuronVector of every neuron in the Layer
+* a LayerType dictating how to init the Neurons
+Methods:
+* getters and setters
+* calculate weighted sum method that uses the previous activation in order to update the current one
+

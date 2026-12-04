@@ -1,17 +1,19 @@
-import util.Activation;
-import util.Activator;
+package neurons;
 
-public class HiddenNeuron extends Neuron{
+import activation.Activation;
+import vector.WeightVector;
+
+public class HiddenNeuron extends Neuron {
 
     public double Z;
     public double A;
 
     /**
-     * Hidden Neuron constructor, a child of the {@code Neuron} class
+     * Hidden neurons.Neuron constructor, a child of the {@code neurons.Neuron} class
      * This class introduces Z, the unactivated value of the weighted sum from
      * {@code endWeights}. It also introduces A, the activated value of Z
-     * @param start the WeightVector of the weights going out of the Neuron
-     * @param end the WeightVector of the weights coming into the Neuron
+     * @param start the WeightVector of the weights going out of the neurons.Neuron
+     * @param end the WeightVector of the weights coming into the neurons.Neuron
      */
     public HiddenNeuron(WeightVector start, WeightVector end) {
         super(start, end);
@@ -19,7 +21,7 @@ public class HiddenNeuron extends Neuron{
     }
 
     /**
-     * @return the Z value of the Neuron
+     * @return the Z value of the neurons.Neuron
      */
     public double getZ(){
         return this.Z;
@@ -40,7 +42,7 @@ public class HiddenNeuron extends Neuron{
      * An overload of the setZ method that sets the Z value and
      * only reactivates A if true is passed into the Parameters
      * @param Z the new Z value
-     * @param activating a boolean value denoting whether the Neuron should
+     * @param activating a boolean value denoting whether the neurons.Neuron should
      * reactivate
      */
     public void setZ(double Z,boolean activating){
