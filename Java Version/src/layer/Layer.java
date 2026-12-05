@@ -127,5 +127,11 @@ public class Layer {
     }
 
 
+    public Neuron get(int index){
+        return neurons.get(index);
+    }
+
+
+
 
 }
