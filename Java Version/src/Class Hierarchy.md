@@ -123,13 +123,13 @@ The methods will be the same but with an added index of course
 
 now, this is the thing that puts ALL of it together. it actually takes the user values and creates a real network that is trained.
 
-Here is how I want this to work. We will have a class where all of the methods are abstract.
+Here is how I want this to work. We will have a interface that defines our Neural networks
 
-This will be our BaseNeuralNetwork. 2 Classes will extend the BaseNeuralNetwork class. 
+This will be our BaseNeuralNetwork. 2 Classes will implement BaseNeuralNetwork interface. 
 
 * the Training Neural Network class which will be used to train the network. it will have a toTrained method to translate it into a
 TrainedNeuralNetwork.
-* The TrainedNeuralNetwork which only implements a few of the methods, only needed to inference with the model. Notable ones include the
+* The TrainedNeuralNetwork which only actually implements a few of the methods, only needed to inference with the model. Notable ones include the
 calculate method and the getOutputMethod which returns the index of the output neuron that was predicted and a list of the activations 
 accociated with each neuron in the output layer.
 

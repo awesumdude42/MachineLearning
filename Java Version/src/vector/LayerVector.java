@@ -25,48 +25,91 @@ public class LayerVector extends Vector<Layer>{
     //default NeuronVector methods
 
 
-
+    /**
+     * set the start weights of a Neuron in the layer
+     * @param layerIndex the index of the layer to modify
+     * @param index the index of the neuron to modify
+     * @param weights a WeightVector to set the weights to
+     */
     public void setStartWeights(int layerIndex, int index,WeightVector weights){
         this.get(layerIndex).setStartWeights(index,weights);
     }
 
-
-
+    /**
+     * set a certain start weight in a Neuron
+     * @param layerIndex the index of the layer
+     * @param vectorIndex the index of the neuron
+     * @param weight the Weight object to set the weight to
+     * @param index the index of the Weight in its WeightVector
+     */
     public void setStartWeight(int layerIndex,int vectorIndex, Weight weight, int index){
         this.get(layerIndex).setStartWeight(vectorIndex,weight,index);
     }
 
 
-
+    /**
+     * get the start weights of a certain neuron
+     * @param layerIndex the index of the layer
+     * @param index the index of the neuron that has the startWeight
+     * @return the startWeight of accessed neuron
+     */
     public WeightVector getStartWeights(int layerIndex,int index){
         return this.get(layerIndex).getStartWeights(index);
     }
 
 
-
+    /**
+     * set a multiplier in a startweight
+     * @param layerIndex the index of the layer
+     * @param vectorIndex the index of the neuron
+     * @param index the index of the weight in the startWeight WeightVector
+     * @param multiplier the multiplier to set the startWeight to
+     */
     public void setStartMultiplier(int layerIndex,  int vectorIndex,int index,double multiplier){
         this.get(layerIndex).setStartMultiplier(vectorIndex,index,multiplier);
     }
 
 
-
+    /**
+     * set the end weights of a Neuron in the layer
+     * @param layerIndex the index of the layer to modify
+     * @param index the index of the neuron to modify
+     * @param weights a WeightVector to set the weights to
+     */
     public void setEndWeights(int layerIndex, int index,WeightVector weights){
         this.get(layerIndex).setEndWeights(index,weights);
     }
 
-
+    /**
+     * set a multiplier in a endweight
+     * @param layerIndex the index of the layer
+     * @param vectorIndex the index of the neuron
+     * @param index the index of the weight in the endWeight WeightVector
+     * @param multiplier the multiplier to set the endWeight to
+     */
     public void setEndMultiplier(int layerIndex,int vectorIndex,int index, double multiplier){
         this.get(layerIndex).setEndMultiplier(vectorIndex,index,multiplier);
     }
 
 
-
+    /**
+     * set a certain end weight in a Neuron
+     * @param layerIndex the index of the layer
+     * @param vectorIndex the index of the neuron
+     * @param weight the Weight object to set the weight to
+     * @param index the index of the Weight in its WeightVector
+     */
     public void setEndWeight(int layerIndex,int vectorIndex, Weight weight, int index){
         this.get(layerIndex).setEndWeight(vectorIndex, weight, index);
     }
 
 
-
+    /**
+     * get the end weights of a certain neuron
+     * @param layerIndex the index of the layer
+     * @param index the index of the neuron that has the endWeight
+     * @return the endWeight of accessed neuron
+     */
     public WeightVector getEndWeights(int layerIndex,int index){
         return this.get(layerIndex).getEndWeights(index);
     }
@@ -75,27 +118,44 @@ public class LayerVector extends Vector<Layer>{
     //InputNeuron methods
 
 
+    /**
+     * gets the input of a neuron
+     * @param layerIndex the index of the neuron
+     * @param index the index of the neuron
+     * @return
+     */
     public double getInput(int layerIndex,int index){
         return this.get(layerIndex).getInput(index);
     }
 
 
-    public void setInput(int vectorIndex,int index, int input){
-        this.get(vectorIndex).setInput(index,input);
+    /**
+     * set the inputs of the neuron
+     * @param layerIndex the index of the layer
+     * @param index the index of the neuron
+     * @param input the new input to set
+     */
+    public void setInput(int layerIndex,int index, int input){
+        this.get(layerIndex).setInput(index,input);
     }
 
     // HiddenNeuron / OutputNeuron methods
 
 
-
-    public double getZ(int vectorIndex,int index){
-        return this.get(vectorIndex).getZ(index);
+    /**
+     * get the Z value
+     * @param layerIndex the index of the layer
+     * @param index the index of the Neuron
+     * @return the Z value of the Neuron
+     */
+    public double getZ(int layerIndex,int index){
+        return this.get(layerIndex).getZ(index);
     }
 
 
 
-    public void setZ(int vectorIndex,int index,double Z){
-        this.get(vectorIndex).setZ(index, Z);
+    public void setZ(int layerIndex,int index,double Z){
+        this.get(layerIndex).setZ(index, Z);
     }
 
 
