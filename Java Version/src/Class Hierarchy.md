@@ -109,4 +109,5 @@ instance variables:
 Methods:
 * getters and setters
 * calculate weighted sum method that uses the previous activation in order to update the current one
+* get(int index) method for neurons
 

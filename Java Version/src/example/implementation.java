@@ -1,5 +1,8 @@
 //package example;
 //
+//import layer.Layer;
+//import neurons.Neuron;
+//
 ///**
 // * @author awesumdude42
 // */

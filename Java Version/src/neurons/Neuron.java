@@ -19,6 +19,7 @@ public class Neuron {
     }
 
 
+
     /**
      * @param weights the new WeightVector to set the weights to
      */
@@ -83,7 +84,7 @@ public class Neuron {
     }
 
     /**
-     * @return the neurons.Neuron
+     * @return the neurons
      */
     public Neuron get(){
         return this;

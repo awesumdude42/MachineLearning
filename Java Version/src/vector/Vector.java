@@ -32,11 +32,13 @@ public class Vector<T> {
     /**
      * Creates an empty Vector that is able to be added onto with {@code add()}
      * @return the Vector with a length of 0
+     * @param <O> the object the vector is of
      */
-
     public static <O> Vector<O> empty(){
         return new Vector<O>(0);
     }
+
+
 
     /**
      * @param index the index of the index to access

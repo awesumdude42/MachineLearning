@@ -6,16 +6,29 @@ public class InputNeuron extends Neuron {
 
     private double input;
 
+    /**
+     * The constructor for the InputNeuron
+     * @param start the weightVector going out of the thing
+     * @param input the input for the neuron to start with
+     */
     public InputNeuron(WeightVector start, double input) {
         super(start, null);
         this.input = input;
     }
 
 
+    /**
+     * get the input of the neuron
+     * @return the input of the neuron
+     */
     public double getInput(){
         return this.input;
     }
 
+    /**
+     * set new input to the Neuron
+     * @param input the input to set the neuron to
+     */
     public void setInput(int input){
         this.input = input;
     }
