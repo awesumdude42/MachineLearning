@@ -25,7 +25,12 @@ public class implementation {
         //feed values into the network, dummy values
         network.calculate(1, 2, 3, 4, 5, 6);
 
-        while (network.getCost() > 0.4 || !network.reachedMinima()) {// set minimum for cost to reach or check if it reached has reached its local minima
+        // training loop
+
+
+        // set minimum for cost to reach or check if it reached has reached its local minima
+        //currently, this will loop infinitely because the methods are not properly implemented, the 100000 queries will work though
+        while (network.getCost() > 0.4 || !network.reachedMinima()) {
             //recalculate ith different values from dataset, using hardcoded dummy values as a
             network.calculate(16, 5, 113, 231, 1, 2);
             network.setExpectedResults(0,0,0,0,0,0); // set the actual training classification of this run in the dataset

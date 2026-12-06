@@ -97,7 +97,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
             //check if the indices match up
             for (int j = 0; j < penultimate.getNeurons().length(); j++) {
 
-                NeuronVector prevVector = layers.get(i - 1).getNeurons();
+                NeuronVector prevVector = penultimate.getNeurons();
 
                 //loop through neurons
 
