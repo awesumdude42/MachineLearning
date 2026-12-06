@@ -162,43 +162,77 @@ public class LayerVector extends Vector<Layer>{
     }
 
 
-
+    /**
+     * set the Z of a certain neuron
+     * @param layerIndex the index of the layer
+     * @param index the index of the neuron
+     * @param Z the new Z value
+     */
     public void setZ(int layerIndex,int index,double Z){
         this.get(layerIndex).setZ(index, Z);
     }
 
 
-
+    /**
+     * set the Z but with the activating boolean
+     * @param layerIndex layer index of the neuron
+     * @param index the index of the neuron
+     * @param Z the new Z
+     * @param activating whether or not to activate
+     */
     public void setZ(int layerIndex,int index,double Z,boolean activating){
         this.get(layerIndex).setZ(index,Z,activating);
     }
 
 
-
+    /**
+     * activate a neuron
+     * @param layerIndex the index of the neuron's layer
+     * @param index the index of the neurons layer
+     */
     public void activate(int layerIndex,int index){
         this.get(layerIndex).activate(index);
     }
 
 
-
+    /**
+     * get a neuron
+     * @param layerIndex index of a layer
+     * @param index index of the neuron to get
+     * @return
+     */
     public Neuron getNeuron(int layerIndex,int index){
         return this.get(layerIndex).getNeuron(index);
     }
 
 
-
+    /**
+     * set the bias of a neuron during training
+     * @param layerIndex the index of the neuron in its layer
+     * @param index the index of the neuron
+     * @param bias the new bias to set
+     */
     public void setBias(int layerIndex,int index, double bias){
         this.get(layerIndex).setBias(index,bias);
     }
 
 
-
+    /**
+     * gets the bias of a neuron
+     * @param layerIndex the index of a neuron's layer
+     * @param index the index of the neuron in the layer
+     * @return the neuron's bias
+     */
     public double getBias(int layerIndex,int index){
         return this.get(layerIndex).getBias(index);
     }
 
 
-
+    /**
+     * calculates the weighted sum of a layer
+     * @param prevNeurons the previous layer's neurons
+     * @param layerIndex the index of the current layer
+     */
     public void setWeightedSums(NeuronVector prevNeurons,int layerIndex){
         this.get(layerIndex).setWeightedSums(prevNeurons);
     }
