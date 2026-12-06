@@ -127,9 +127,9 @@ Here is how I want this to work. We will have a interface that defines our Neura
 
 This will be our BaseNeuralNetwork. 2 Classes will implement BaseNeuralNetwork interface. 
 
-* the Training Neural Network class which will be used to train the network. it will have a toTrained method to translate it into a
+* the TrainingNeuralNetwork class which will be used to train the network. it will have a toTrained method to translate it into a
 TrainedNeuralNetwork.
 * The TrainedNeuralNetwork which only actually implements a few of the methods, only needed to inference with the model. Notable ones include the
 calculate method and the getOutputMethod which returns the index of the output neuron that was predicted and a list of the activations 
-accociated with each neuron in the output layer.
+accociated with each neuron in the output layer
 

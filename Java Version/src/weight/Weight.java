@@ -19,6 +19,17 @@ public class Weight {
         this.multiplier = multiplier;
     }
 
+    /**
+     * overloaded constructor
+     * @param startIndex the index of the Neuron that this weight starts at
+     * @param endIndex the index of the Neuron that this weight ends at
+     */
+    public Weight(int startIndex,int endIndex){
+        this.startIndex = startIndex;
+        this.endIndex = endIndex;
+        this.multiplier = Math.random();
+    }
+
 
     /**
      * @param multiplier the new multiplier to set the multiplier to

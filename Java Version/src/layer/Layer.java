@@ -29,6 +29,7 @@ public class Layer {
 
 
 
+
     public LayerType getType(){
         return this.type;
     }
@@ -211,6 +212,13 @@ public class Layer {
      */
     public Neuron getNeuron(int index){
         return neurons.get(index);
+    }
+
+    /**
+     * @return the Vector of Neurons in the layer
+     */
+    public NeuronVector getNeurons(){
+        return neurons;
     }
 
 

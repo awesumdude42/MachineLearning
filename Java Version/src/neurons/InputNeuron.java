@@ -18,6 +18,16 @@ public class InputNeuron extends Neuron {
 
 
     /**
+     * An overload for the constructor fo the InputNeuron
+     * @param start the start WeightVector of the inputNeuron
+     */
+    public InputNeuron(WeightVector start) {
+        super(start, null);
+        this.input = Math.random();
+    }
+
+
+    /**
      * get the input of the neuron
      * @return the input of the neuron
      */

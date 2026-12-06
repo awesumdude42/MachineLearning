@@ -22,6 +22,15 @@ public class LayerVector extends Vector<Layer>{
     }
 
 
+    /**
+     * @return an empty list
+     */
+    public static LayerVector empty(){
+        return new LayerVector(0);
+    }
+
+
+
     //default NeuronVector methods
 
 
