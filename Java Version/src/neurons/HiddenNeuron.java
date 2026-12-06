@@ -8,6 +8,8 @@ public class HiddenNeuron extends Neuron {
     public double Z;
     public double A;
 
+    private double bias;
+
     /**
      * Hidden neurons.Neuron constructor, a child of the {@code neurons.Neuron} class
      * This class introduces Z, the unactivated value of the weighted sum from
@@ -18,6 +20,8 @@ public class HiddenNeuron extends Neuron {
     public HiddenNeuron(WeightVector start, WeightVector end) {
         super(start, end);
         this.Z = Math.random();
+
+        bias = Math.random();
     }
 
     /**
@@ -57,6 +61,31 @@ public class HiddenNeuron extends Neuron {
      */
     public void activate(){
         this.A = Activation.activate(this.Z);
+    }
+
+
+    /**
+     * @return the bias of the neuron
+     */
+    public double getBias(){
+        return this.bias;
+    }
+
+
+    /**
+     * @param bias the new bias to set
+     */
+    public void setBias(double bias){
+        this.bias = bias;
+    }
+
+
+    public double getA(){
+        return this.A;
+    }
+
+    public void setA(double A){
+        this.A = A;
     }
 
 }

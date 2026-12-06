@@ -13,8 +13,7 @@ public class Layer {
 
     private NeuronVector neurons;
     private LayerType type;
-    private WeightMatrix startWeights;
-    private WeightMatrix endWeights;
+
 
     /**
      * Layer of a Neural Network in order to make the Network properly function.
@@ -26,18 +25,9 @@ public class Layer {
 
         this.type = type;
         this.neurons = neurons;
-
-        startWeights = WeightMatrix.empty();
-        endWeights = WeightMatrix.empty();
-
-        for(Neuron neuron: neurons.getList()){
-            //add to startweights
-            startWeights.add(neuron.getStartWeights());
-
-            //add to endWeights
-            endWeights.add(neuron.getEndWeights());
-        }
     }
+
+
 
 
     //default NeuronVector methods
@@ -221,7 +211,57 @@ public class Layer {
     }
 
 
+    /**
+     * set the bias of a specific neuron
+     * @param index the index of the neuron to modify
+     * @param bias the new bias to set
+     */
+    public void setBias(int index, double bias){
+        ((HiddenNeuron)neurons.get(index)).setBias(bias);
+    }
 
 
+    /**
+     * get the bias of a neuron
+     * @param index the neuron to access
+     * @return the bias of the specific neuron
+     */
+    public double getBias(int index){
+        return ((HiddenNeuron)neurons.get(index)).getBias();
+    }
+
+
+    /**
+     * Weighted sum calculation, uses matrix multiplication
+     * @param prevNeurons the neuronVector of the previous layer
+     */
+    public void setWeightedSums(NeuronVector prevNeurons){
+        //loop through all neurons
+
+        if(this.type == LayerType.INPUT) throw new IllegalArgumentException("You cannot assign weighted sums to input neurons");
+
+        for(int i = 0; i < neurons.length(); i++){
+            Neuron neuron = neurons.get(i);
+            double weightedSum  = 0;
+
+            //loop through all prevNeurons
+
+            for(int j = 0; j < prevNeurons.length();j++){
+                //get prev neuron
+                Neuron prevNeuron = prevNeurons.get(j);
+                if(prevNeuron instanceof InputNeuron)
+                    //endweights are organised by the order of the previous row, so this call works without needing
+                    // to access the start and end indices
+                    weightedSum += ((InputNeuron) prevNeuron).getInput() * neuron.getEndWeights().getMultiplier(j);
+                else
+                    weightedSum += ((HiddenNeuron) prevNeuron).getA() * neuron.getEndWeights().getMultiplier(j);
+            }
+
+            //add the bias after the weighted sums
+            weightedSum += ((HiddenNeuron) neuron).getBias();
+            //set Z of current neuron
+            ((HiddenNeuron) neuron).setZ(weightedSum);
+        }//repeat for every neuron in the layer
+    }
 
 }

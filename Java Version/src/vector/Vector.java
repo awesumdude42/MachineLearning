@@ -76,4 +76,8 @@ public class Vector<T> {
     public void set(int index,T value){
         vector.set(index,value);
     }
+
+    public int length(){
+        return vector.toArray().length;
+    }
 }
