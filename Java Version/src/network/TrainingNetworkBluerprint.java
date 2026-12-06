@@ -14,9 +14,6 @@ abstract class TrainingNetworkBluerprint implements BaseNeuralNetwork{
     public abstract void adjust();
 
     @Override
-    public abstract void inference();
-
-    @Override
     public abstract int getQueries();
 
     @Override

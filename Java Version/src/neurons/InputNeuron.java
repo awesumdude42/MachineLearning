@@ -39,7 +39,7 @@ public class InputNeuron extends Neuron {
      * set new input to the Neuron
      * @param input the input to set the neuron to
      */
-    public void setInput(int input){
+    public void setInput(double input){
         this.input = input;
     }
 }
