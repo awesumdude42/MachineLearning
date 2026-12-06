@@ -29,6 +29,9 @@ public class Layer {
 
 
 
+    public LayerType getType(){
+        return this.type;
+    }
 
     //default NeuronVector methods
 
@@ -206,7 +209,7 @@ public class Layer {
      * @param index the index of the Neuron
      * @return the Neuron at the certain index
      */
-    public Neuron get(int index){
+    public Neuron getNeuron(int index){
         return neurons.get(index);
     }
 
