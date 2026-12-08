@@ -42,6 +42,7 @@ here is an implementation example of the Java version of neural networks. Change
 
 The implementation is complete, but there are some errors (like indexOutOfBounds and such) in the code, so it will not compile.
 I will fix it as soon as I can.
+<img width="738" height="737" alt="image" src="https://github.com/user-attachments/assets/4269c1bc-6448-446e-af15-57ce30e00578" />
 
 
 
