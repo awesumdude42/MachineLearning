@@ -40,7 +40,7 @@ of my neural network class being trained on the MNIST database.
 
 here is an implementation example of the Java version of neural networks. Changes can still be made, but this is the gist of it!
 
-The implementation is complete, but there are some errors (like indexOutOfBounds and such) in the code, so it will not compile.
+The implementation is complete, but there are some errors (like indexOutOfBounds and such) in the code, so it will not run.
 I will fix it as soon as I can.
 <img width="738" height="737" alt="image" src="https://github.com/user-attachments/assets/4269c1bc-6448-446e-af15-57ce30e00578" />
 
