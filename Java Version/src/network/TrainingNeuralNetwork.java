@@ -28,91 +28,151 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
         if(layerLengths.length < 2) throw new IllegalArgumentException("Please enter at least 2 Layer Lengths");
 
         this.queries = 0;
-        layers = LayerVector.empty();
-        // create start Layer
 
-        NeuronVector start = NeuronVector.empty();
-        for(int i = 0; i <layerLengths[0];i++){
-            Neuron neuron;
-            WeightVector startWeights = WeightVector.empty();
-            //loop through all of the weights
-            for(int j = 0; j < layerLengths[1]; j++){//index of end neuron
-                startWeights.add(new Weight(i,j));
+        //rewriting the constructor with a bunch of comments to make sure everything is right
+
+        //first, initialize the layer Vector to hold the neurons
+
+        layers = LayerVector.empty(); // able to be added to
+
+        //add input layer
+
+        //layer takes a vector of Neurons, so we are going to create a layer of neurons
+
+        NeuronVector inputs = NeuronVector.empty();
+
+        //each neuron has a weights array
+
+        //loop through the amount of neurons in the input layer
+
+        for(int i = 0; i < layerLengths[0]; i++) {
+            InputNeuron n; // a null neuron for now
+
+            // each input neuron only has start weights. the weights are influenced through the
+            // next layer's weights
+
+            WeightVector weights = WeightVector.empty();
+
+            // loop through the number of neurons in the next layer
+
+            for (int j = 0; j < layerLengths[1]; j++) {
+                //ad weights to the vector
+                Weight w = new Weight(i, j); //take start index and end index
+                weights.add(w);
             }
-            neuron = new InputNeuron(startWeights);
-            start.add(neuron);
+
+            //now that the weights have been added, we can create the neuron
+
+            n = new InputNeuron(weights);
+
+            //then, add this neuron to the neuronVector
+            inputs.add(n);
         }
 
-        layers.add(new Layer(LayerType.INPUT,start));
+        //once our input vector is fully initialized, we add this to the layer vector
 
-        //loop through the hidden layers
-
-        for (int i = 1; i < layerLengths.length - 1; i++) {
-            NeuronVector n = NeuronVector.empty();
-            WeightVector startWeights = WeightVector.empty();
-            WeightVector endWeights = WeightVector.empty();
+        layers.add(new Layer(LayerType.INPUT,inputs));
 
 
-            //assign endweights first
 
-            // loop start indices
-            for (int j = 0; j < layerLengths[i - 1]; j++) {
-                //j is the start, i is end
+        //now, the hidden layers. The most complicated ones...
 
-                NeuronVector prevVector = layers.get(i - 1).getNeurons();
+        //the hidden layers have two parts, the start and the end weights
 
-                //loop through neurons
+        //the starts are the same process above, the ends will be different
 
-                for (Neuron neuron : prevVector.getList()) {
-                    if (neuron.getStartWeights().getEnd(i) == i && neuron.getStartWeights().getStart(i) == j) {
-                        endWeights.add(neuron.getStartWeights().get(i));
+        for(int l = 1; l < layerLengths.length - 1; l++){
+            //loop through each layer
+
+            // layer's neuron vector
+            NeuronVector neurons = NeuronVector.empty();
+
+
+            for(int i = 0; i < layerLengths[l]; i++) {
+                HiddenNeuron n;
+
+                WeightVector start = WeightVector.empty();
+                WeightVector end = WeightVector.empty();
+
+
+                for (int j = 0; j < layerLengths[l + 1]; j++) {
+                    Weight w = new Weight(i, j);
+                    start.add(w);
+                }
+
+                //startVector is initialized, now for end
+
+                //loop through neurons in previous layer's start vector
+
+                for(int j = 0; j < layerLengths[l - 1]; j ++){
+                    //loop through each weights in the neuron
+
+                    Neuron prevN = layers.get(l - 1).getNeuron(j);
+
+
+                    for(int w = 0; w < prevN.getStartWeights().length(); w++){
+                        if(prevN.getStartWeights().getEnd(w) == i){
+                            Weight weight = prevN.getStartWeights().get(w);
+                            end.add(weight);
+                        }
+                    }
+                }
+
+                //now, start and end is created, we can add the weights to the neuron
+
+                n = new HiddenNeuron(start,end);
+
+                neurons.add(n);
+
+            }
+
+            //now, the neuronVector is fully made, add the layer
+
+            layers.add(new Layer(LayerType.HIDDEN,neurons));
+
+
+        }
+
+
+        //now the output neurons
+
+
+        //now, just add an output neuron
+
+        NeuronVector outputs = NeuronVector.empty();
+
+        for(int i = 0; i < layerLengths[layerLengths.length - 1]; i++) {
+            OutputNeuron n;
+
+
+            WeightVector end = WeightVector.empty();
+
+
+
+            for(int j = 0; j < layerLengths[layerLengths.length - 2]; j ++){
+
+
+                Neuron prevN = layers.get(layerLengths.length - 2).getNeuron(j);
+
+
+                for(int w = 0; w < prevN.getStartWeights().length(); w++){
+                    if(prevN.getStartWeights().getEnd(w) == i){
+                        Weight weight = prevN.getStartWeights().get(w);
+                        end.add(weight);
                     }
                 }
             }
 
-            //assign start, same as input
-
-
-            Neuron neuron;
-            //loop through all of the weights
-            for (int j = 0; j < layerLengths[i + 1]; j++) {//index of end neuron
-                startWeights.add(new Weight(i, j));
-            }
-            neuron = new HiddenNeuron(startWeights,endWeights);
-            n.add(neuron);
-
-            layers.add(new Layer(LayerType.HIDDEN,n));
+            n = new OutputNeuron(end);
+            outputs.add(n);
 
         }
 
-        //output layer now
+        //init output layer
 
-        Layer penultimate = layers.get(layerLengths.length - 2);
+        layers.add(new Layer(LayerType.OUTPUT,outputs));
 
-        //loop through the outputNeurons
-
-        NeuronVector n = NeuronVector.empty();
-        for(int i = 0; i < layerLengths[layers.length() - 1];i++){
-            WeightVector endWeights = WeightVector.empty();
-            //check if the indices match up
-            for (int j = 0; j < penultimate.getNeurons().length(); j++) {
-
-                NeuronVector prevVector = penultimate.getNeurons();
-
-                //loop through neurons
-
-                for (Neuron neuron : prevVector.getList()) {
-                    if (neuron.getStartWeights().getEnd(i) == i && neuron.getStartWeights().getStart(i) == j) {
-                        endWeights.add(neuron.getStartWeights().get(i));
-                    }
-                }
-                n.add(new OutputNeuron(endWeights));
-            }
-        }
-        layers.add(new Layer(LayerType.OUTPUT,n));
-
-
-        calculate(); // calculates for a basic [0,0,0,...,0] input for an initialization of the Output instance variable
+        calculate(); // calculate with empty inputs to init the Output class
     }
 
 
@@ -158,7 +218,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
 
         //now set the output, index of highest thing
         int index = 0;
-        double max = Double.MIN_VALUE;
+        double max = Double.NEGATIVE_INFINITY;
         double[] results = new double[layers.get(layers.length() - 1).getNeurons().length()];
 
         //loop through each

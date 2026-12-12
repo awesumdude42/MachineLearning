@@ -78,6 +78,6 @@ public class Vector<T> {
     }
 
     public int length(){
-        return vector.toArray().length;
+        return vector.size();
     }
 }
