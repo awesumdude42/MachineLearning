@@ -11,22 +11,39 @@ import vector.NeuronVector;
 import vector.WeightVector;
 import weight.Weight;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
 
+    private DescentMethod method = DescentMethod.STOCHASTIC;
 
     private LayerVector layers;
 
-    private Output output;
+    private Output latestOutput;
+
+    OutputVector batchOutput;
 
     int queries;
 
     double cost;
 
-    double[] expectedResults;
+    List<Double> batchCost;
+
+    List<Double> expectedResults;
+
+    List<List<Double>> batchExpectedResults;
+
+
 
     public TrainingNeuralNetwork(int... layerLengths){
         if(layerLengths.length < 2) throw new IllegalArgumentException("Please enter at least 2 Layer Lengths");
 
+
+        expectedResults = new ArrayList<>(layerLengths[layerLengths.length - 1]);
+        batchCost = new ArrayList<>();
+        batchOutput = OutputVector.empty();
+        batchExpectedResults = new ArrayList<>();
         this.queries = 0;
 
         //rewriting the constructor with a bunch of comments to make sure everything is right
@@ -230,7 +247,8 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
             results[i] = ((OutputNeuron)layers.get(layers.length() - 1).getNeuron(i)).getA();
         }
 
-        output = new Output(index,results,inputs);
+        latestOutput = new Output(index,results,inputs);
+        batchOutput.add(latestOutput);
 
     }
 
@@ -239,6 +257,10 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
     public void adjust() {
         if(expectedResults == null)
             throw new IllegalCallerException("Make sure you have set the expected results before calling the 'adjust'");
+
+        // now there are two different things
+        //stochatic, and batch based.
+        // the method will be outlined in the class hierarchy.md file and I will "explaining" as the code is written
     }
 
     @Override
@@ -258,10 +280,12 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
     }
 
     @Override
-    public void setExpectedResults(double... results) {
-        this.expectedResults = results;
-
-        cost = 12; // random ass number, need to create cost function
+    public void setExpectedResults(double...results) {
+        for(int i = 0; i < results.length; i++){
+            expectedResults.set(i,results[i]);
+        }
+        batchExpectedResults.add(expectedResults);
+        calculateCost();
     }
 
     @Override
@@ -271,16 +295,59 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
 
     @Override
     public Output getOutput() {
-        return output;
+        return latestOutput;
     }
 
+    //not implemented yet
     @Override
     public boolean reachedMinima() {
         return false;
     }
 
 
+    @Override
     public double getCost(){
+        calculateCost();
         return cost;
     }
+
+    public double getCost(int index){
+        return batchCost.get(index);
+    }
+
+    private void calculateCost(){
+        //set cost to 0 to restart
+        cost = 0;
+        if(!expectedResults.isEmpty()){
+            //add up all of the square of differences
+            for(int i = 0; i < layers.get(layers.length() - 1).getNeurons().length(); i++){
+                cost +=
+                    Math.pow(
+                        (((OutputNeuron)(layers.get(layers.length() - 1).getNeuron(i))).getA() - expectedResults.get(i)),
+                        2
+                    );
+            }
+        }
+
+        //add cost to batch cost
+        batchCost.add(cost);
+    }
+
+    public void clearCostBatch(){
+        batchCost = new ArrayList<>();
+        batchExpectedResults = new ArrayList<>();
+        batchOutput = OutputVector.empty();
+    }
+
+    public void setMethod(DescentMethod method){
+        this.method = method;
+    }
+
+    public DescentMethod getMethod(){
+        return this.method;
+    }
+
+
 }
+
+

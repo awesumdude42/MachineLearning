@@ -2,6 +2,8 @@ package network;
 
 import layer.Layer;
 
+import java.util.List;
+
 abstract class TrainingNetworkBluerprint implements BaseNeuralNetwork{
 
 

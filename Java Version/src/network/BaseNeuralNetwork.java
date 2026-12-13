@@ -2,6 +2,8 @@ package network;
 
 import layer.Layer;
 
+import java.util.List;
+
 public interface BaseNeuralNetwork {
 
     void calculate();

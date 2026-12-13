@@ -133,3 +133,72 @@ TrainedNeuralNetwork.
 calculate method and the getOutputMethod which returns the index of the output neuron that was predicted and a list of the activations 
 accociated with each neuron in the output layer
 
+### TrainingNeuralNetwork
+
+as I am writing this, I have already done a lot of the class. The last part is the training / backpropagation. 
+
+There are two types of training methods:
+
+* stochastic gradient descent, which adjusts each weight and bias according to each training example
+* batch based gradient descent, calculates the adjusted weights across every training batch, or mini batch
+
+to store this information, we need a "latestCost" which holds, well, the latest cost. We also want a cost vector that lets
+you access the cost of a certain training example. This should also be the case for our output. 
+
+I also want to move the activations into the neural network, but that involves updating the constructor of like everything, so I'm gonna do 
+that after implementing everything all of the surface level stuff like the stochastic picker and stuff :)
+
+I also need to actually implement the backpropagation algorithm! I actually understand it now, so it isn't that hard :P
+
+#### Backpropagation!
+
+backpropagation is the heart of a neural network. It is how it trains. The idea, is to find how much a certain weight or bias influences
+the output. This is done by finding a gradient vector of the cost function, which is an x dimensional vector where x is number of weights
+and biases. The gradient vector is the direction of steepest ascent to lower the cost, so to descend, you just relfect the vector by multiplying 
+each value by -1. There are two ways to train a model. Stochastic gradient descent is a method that runs through every training example
+and adjust the values of the weights and biases right there, and then run through another test case, again and again, until the cost 
+reaches a certain amount, the number of training examples the network has trained on exceeds a certain amount of queries, or an algorithm 
+decides that the cost has been minimized to the fullest. The second method, is batch based. This one only adjusts the values at the end of a training 
+epoch. The weights are adjusted based on the average of all of the gradients. The difference is that the weights are only 
+updated at the end of a batch so the training process is different. The training can end based on any of the previous methods except.
+
+The gradient vector is calculated using partial derivatives of the cost with respect to the weights and biases. each value in the vector
+is a weight or bias's partial derivatives. this is either dC/dW or dC/dB where C is the cost, B is the bias, and B is the bias.
+
+A weight of a certain function can be expressed with the chain rule. In the (output - 1)th layer, There is the derivative for the 
+weights and the biases
+
+dC/dW = dZ/dW * dA/dZ * dC/dA
+dC/dB = dZ/dB * dA/dZ * dC/dA
+
+
+Now, let's talk about how the derivatives are actually calculated. 
+
+for the weights, 
+
+dZ/dW = a_(l-1) where a_(l-1) is the activation of the previous neuron, or the connection of A to the previous layer
+
+dA/dZ = activation'(z) where activation' is the derivative of the activation function and z is the unactivated value of the neuron
+
+dC/dA = 2(A - y)^2  where A is the activated value of the neuron and y is the expected result of the neuron
+
+for the biases, the only thing that changes from the weight equation is:
+
+dZ/dB = 1
+
+so, the equation for a weight's gradient is a_(l-1) * activation'(z) * 2(A - y)^2
+
+and the equation for the bias is activation'(z) * 2(A - y)^2
+
+There are a few more things that we need to address. We have been talking about the output layers and the weights connecting them to
+it, but what about the neurons before the penultimate neuron? Most of the things are the same. But, there are two different things with
+the previous neurons. So, the first thing, is, what is the equation for them?
+
+
+So, let's look at the weights:
+
+dZ/dW * dA/dZ * dZ_(l + 1)/dA + v, soo essentially, the first 2 are the same, dZ_(l + 1) is the unactivated value of the next neuron,
+it's derivative equates to w, the weight of the current neuron. then, x is the value of the things in the chain rule.
+
+
+
