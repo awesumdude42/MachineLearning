@@ -217,7 +217,7 @@ weight loop:
 
 
 we need a way to keep track of the previous values in the chain, we can do this with a 3d array.
-The rows represent the weight layers. there will be layerLength - 1 rows because the output neurons don't have start weights.
+The rows represent the weight layers. there will be layerLength - 1 rows because the input neurons don't have end weights.
 The columns are each neuron.
 The [INSERT 3D DIMENSION NAME] is the carried on chain rule component of that weight.
 
@@ -225,10 +225,10 @@ The [INSERT 3D DIMENSION NAME] is the carried on chain rule component of that we
 loop through "weight layers" and initialize the 3d array. Then use the math above to calculate the section and add the 
 chain rule segment when needed.
 
-How do we loop through the weight layers? well, just don't include the output layer in the loop. and loop through the
+How do we loop through the weight layers? well, just don't include the input layer in the loop. and loop through the
 actual layers.
 
-If the neuron is the penultimate layer, we need to calculate the initial dC/dW, otherwise, we calculate the other equation.
+If the neuron is the output layer, we need to calculate the initial dC/dW, otherwise, we calculate the other equation.
 
 Essentially: for weights connecting to output layer, we use 
 
@@ -244,7 +244,6 @@ so, for a weight right behind the weights connecting to the output layer, v = dA
 
 then, the v for the layer behind that would be dA/dZ * dZ_(l + 1)/dA * v and so on.
 
-We also need to remember that we are accessing the start weights in order to change things, but we need to access the 
-neurons in the end layers.
+Now, the last step is just to sum up the stuff for multiple neurons and it will be fine!
 
 
