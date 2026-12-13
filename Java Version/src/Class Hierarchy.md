@@ -200,5 +200,6 @@ So, let's look at the weights:
 dZ/dW * dA/dZ * dZ_(l + 1)/dA + v, soo essentially, the first 2 are the same, dZ_(l + 1) is the unactivated value of the next neuron,
 it's derivative equates to w, the weight of the current neuron. then, x is the value of the things in the chain rule.
 
+### The Method
 
 

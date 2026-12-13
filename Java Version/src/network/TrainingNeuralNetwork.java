@@ -258,9 +258,26 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
         if(expectedResults == null)
             throw new IllegalCallerException("Make sure you have set the expected results before calling the 'adjust'");
 
+        calculateCost(); // make sure cost is up to date
         // now there are two different things
         //stochatic, and batch based.
-        // the method will be outlined in the class hierarchy.md file and I will "explaining" as the code is written
+        // the method will be outlined in the class hierarchy.md file and I will "explaining" as the code is written'
+
+        switch(method){
+            case STOCHASTIC ->{
+                //we are writing stochastic code first!
+
+                //looping through weights first, then we will go through biases first
+
+                // the first thing we need to is loop through all of the layers backwards :P
+
+                int layerLength = layers.length();
+                for(int l = layerLength - 1; l < 0; l--){// loop through all of the layers backwards
+                    Layer currentLayer = layers.get(l);
+
+                }
+            }
+        }
     }
 
     @Override
