@@ -197,9 +197,54 @@ the previous neurons. So, the first thing, is, what is the equation for them?
 
 So, let's look at the weights:
 
-dZ/dW * dA/dZ * dZ_(l + 1)/dA + v, soo essentially, the first 2 are the same, dZ_(l + 1) is the unactivated value of the next neuron,
-it's derivative equates to w, the weight of the current neuron. then, x is the value of the things in the chain rule.
+dZ/dW * dA/dZ * dZ_(l + 1)/dA * v, soo essentially, the first 2 are the same, dZ_(l + 1) is the unactivated value of the next neuron,
+it's derivative equates to w_(l + 1), the weight of the current neuron. then, v is the value of the things in the chain rule.
 
-### The Method
+
+There is one last thing to talk about. What about multiple neurons? When a weight touches a neuron that has more than one connection, the 
+v of that neuron is dZ_((l + 1),1)/dA * v_1 + ... + dZ_((l + 1),x)/dA * v_y, where x is the index of the neuron in it's 
+vector, and y is the derivative of all of the weights. 
+
+#### The Method
+
+So it is great that we have all of that math and all, but how do we actually implement this into a training algorithm?
+
+So, we will first start out with stochastic, because there is less to keep track of 
+
+we will first start by adjusting the weights, then the biases in the next loop
+
+weight loop:
+
+
+we need a way to keep track of the previous values in the chain, we can do this with a 3d array.
+The rows represent the weight layers. there will be layerLength - 1 rows because the output neurons don't have start weights.
+The columns are each neuron.
+The [INSERT 3D DIMENSION NAME] is the carried on chain rule component of that weight.
+
+
+loop through "weight layers" and initialize the 3d array. Then use the math above to calculate the section and add the 
+chain rule segment when needed.
+
+How do we loop through the weight layers? well, just don't include the output layer in the loop. and loop through the
+actual layers.
+
+If the neuron is the penultimate layer, we need to calculate the initial dC/dW, otherwise, we calculate the other equation.
+
+Essentially: for weights connecting to output layer, we use 
+
+dC/dW = dZ/dW * dA/dZ * dC/dA
+
+and for weights connecting to any other layer, we just use
+
+dZ/dW * dA/dZ * dZ_(l + 1)/dA * v
+
+where v is every term in the previous thing except the relevant derivative of dZ/dW
+
+so, for a weight right behind the weights connecting to the output layer, v = dA/dZ * dC/dA
+
+then, the v for the layer behind that would be dA/dZ * dZ_(l + 1)/dA * v and so on.
+
+We also need to remember that we are accessing the start weights in order to change things, but we need to access the 
+neurons in the end layers.
 
 
