@@ -117,6 +117,12 @@ This will be like all of the other vector classes, putting the methods of layer 
 
 The methods will be the same but with an added index of course
 
+## ChainVector
+
+This class is a vector, but it does not extend the Vector class. This is because it fit a different purpose.
+
+It takes a LayerVector and initializes the object so that you can just specify the indices, and it sets the multiplier
+
 
 
 ## Neural Networks

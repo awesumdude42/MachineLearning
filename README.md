@@ -49,7 +49,7 @@ I will fix it as soon as I can.
 ## How to use
 
 Currently only the java version of the neural networks are implemented. Copy the packages(excluding the example package) into a local IDE
-to and then create a test file like the one in the example package. As mentioned before, the code will not compile, but is fully implemented
-so that none of the compile errors are invalid methods and such. The cost and backpropagation also has not been implemented yet, so the network
-cannot train. Otherwise, the neural networks are basically completed.
+to and then create a test file like the one in the example package. Everything has been implemented, but not yet tested,
+so running it will not work. The cost function has been implemented, but the backpropagation is not done. it has been
+majorly implemented though.
 
