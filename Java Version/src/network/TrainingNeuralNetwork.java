@@ -254,6 +254,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
     }
 
 
+
     @Override
     public void adjust() {
         if(expectedResults == null)
@@ -265,6 +266,9 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
         // the method will be outlined in the class hierarchy.md file and I will "explaining" as the code is written'
 
         switch(method){
+            //TODO add learning rate
+            //TODO make sure all of the indices are right
+            //TODO add biases
             case STOCHASTIC ->{
                 //we are writing stochastic code first!
 
@@ -276,7 +280,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
                 // the first thing we need to is loop through all of the layers backwards :P
 
                 int layerLength = layers.length();
-                for(int l = layerLength - 1; l < 0; l--){// loop through output layer through
+                for(int l = layerLength - 1; l > 0; l--){// loop through output layer through
                     Layer currentLayer = layers.get(l);
                     //loop through each neuron
 
