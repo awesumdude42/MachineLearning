@@ -269,6 +269,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
             //TODO add learning rate
             //TODO make sure all of the indices are right
             //TODO add biases
+            //TODO make everything update at the end
             case STOCHASTIC ->{
                 //we are writing stochastic code first!
 
@@ -347,7 +348,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
 
                                 for(int j = 0; j < next.getEndWeights().length(); j++){
                                     // now, add the sums of all of this!
-                                    sum += w.getMultiplier() * V.getV(l,w.getEnd(),j);
+                                    sum += w.getMultiplier() * V.getV(l + 1,w.getEnd(),j);
                                 }
 
                                 // so now we need dZ/dW and dA/dZ

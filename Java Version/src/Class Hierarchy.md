@@ -246,4 +246,37 @@ then, the v for the layer behind that would be dA/dZ * dZ_(l + 1)/dA * v and so 
 
 Now, the last step is just to sum up the stuff for multiple neurons and it will be fine!
 
+The weight loop is fully done, now we need to figure out the bias loop
+
+the difference between biases and the weights is only the first term.
+
+
+
+Bias loop:
+
+there are two equations:
+
+for the output layer:
+
+dC/dB = dZ/dB * dA/dZ * dC/dA
+
+for the hidden layers:
+
+dC/dB = dZ/dB * dA/dZ * dZ_(l + 1)/dA * v
+
+now, dZ/dB = 1, so the equations would really only be 
+
+dA/dZ * dC/dA
+
+and
+
+dA/dZ * dZ_(l + 1)/dA * v
+
+We already get this from earlier, so it is pretty simple to just incorporate it into our loop.
+
+One thing that has to change though, is that the weights update as soon as their gradient is found, this will interfere with
+dZ_(l + 1)/dA as the value of it is a weight.
+
+
+
 
