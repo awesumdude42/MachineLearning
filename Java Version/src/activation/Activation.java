@@ -42,7 +42,7 @@ public class Activation {
      * @return the activated value based on the current state of the global {@code activationMethod}
      */
     public static double activate(double unsquished) {
-        switch (Activation.activationMethod) {
+        switch (activationMethod) {
             case RELU:
                 return relu(unsquished);
             case SIGMOID:
@@ -51,5 +51,13 @@ public class Activation {
         return 0; // will never actually run
     }
 
+    public static double getDerivative(double activated){
+        switch(activationMethod){
+            case RELU:
+                return activated < 0 ? 0 : 1; // if the activation is less than 0, derivative is 0, else 1
+            case SIGMOID:
+                return activated * (1 - activated); // derivative I found online
+        }
+    }
 
 }

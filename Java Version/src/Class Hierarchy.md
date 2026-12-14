@@ -186,9 +186,9 @@ for the biases, the only thing that changes from the weight equation is:
 
 dZ/dB = 1
 
-so, the equation for a weight's gradient is a_(l-1) * activation'(z) * 2(A - y)^2
+so, the equation for a weight's gradient is a_(l-1) * activation'(z) * 2(A - y)
 
-and the equation for the bias is activation'(z) * 2(A - y)^2
+and the equation for the bias is activation'(z) * 2(A - y)
 
 There are a few more things that we need to address. We have been talking about the output layers and the weights connecting them to
 it, but what about the neurons before the penultimate neuron? Most of the things are the same. But, there are two different things with

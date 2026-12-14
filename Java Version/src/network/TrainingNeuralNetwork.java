@@ -1,5 +1,6 @@
 package network;
 
+import activation.Activation;
 import layer.Layer;
 import layer.LayerType;
 import neurons.HiddenNeuron;
@@ -267,13 +268,110 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint{
             case STOCHASTIC ->{
                 //we are writing stochastic code first!
 
+                //3d array of the Vs
+                //List<List<List<Double>>> V = new ArrayList<>(layers.length());
+                ChainVector V = new ChainVector(layers);
                 //looping through weights first, then we will go through biases first
 
                 // the first thing we need to is loop through all of the layers backwards :P
 
                 int layerLength = layers.length();
-                for(int l = layerLength - 1; l < 0; l--){// loop through all of the layers backwards
+                for(int l = layerLength - 1; l < 0; l--){// loop through output layer through
                     Layer currentLayer = layers.get(l);
+                    //loop through each neuron
+
+                    for(int n = 0; n < currentLayer.getNeurons().length();n++){
+
+                        //now, we need to set all of values!
+                        //loop through the weights
+                        for(int i = 0; i < currentLayer.getNeuron(n).getEndWeights().length();i++){
+                            //stochastic, so we can adjust weight right now, and store the v
+                            // calculate the v
+                            //make sure that this is output, otherwise we need other equation
+                            if(currentLayer.getType() == LayerType.OUTPUT) {
+
+                                Weight w = currentLayer.getNeuron(n).getEndWeights().get(i);
+                                //consists of dA/dZ * dC/dA
+                                // this is the activation' times 2(A-Y)
+                                //the derivative of the sigmoid is
+                                OutputNeuron neuron = ((OutputNeuron) currentLayer.getNeuron(n));
+                                double v = Activation.getDerivative(neuron.getA()) * (2 * (neuron.getA() - expectedResults.get(n)));
+                                //add it to the V array
+                                V.setV(l,n,i,v);
+                                //now let's update the value of the weight
+                                //this is dZ/dW
+                                // the value of this derivative is the previous neuron it connects to
+                                // this is the start index of the weight
+                                Layer penultimate = layers.get(l - 1);
+                                Neuron prevNeuron = penultimate.getNeuron(w.getStart());
+
+                                //now that we have the neuron this weight connects to, we can calculate the derivative!
+                                // the prev layer can either be input or hidden
+
+                                double weightDerivative = penultimate.getType() == LayerType.INPUT ?
+                                        ((InputNeuron) prevNeuron).getInput() :
+                                        ((HiddenNeuron) prevNeuron).getA();
+
+                                double derivative = weightDerivative * v;
+
+                                //now, update the weight's multiplier
+                                w.setMultiplier(w.getMultiplier() - derivative);
+
+                            }else{
+                                // now we have to get the backprop of the previous layers. This is WAY more complicated
+                                // because of the chain rule
+                                //I will document every single part of the thing
+
+                                //first ,we need to get the derivatives
+
+                                //dZ/dW * dA/dZ * summ(dZ_(l + 1)/dA * v)
+                                //       |______________________________|
+                                //                     v of this weight
+
+                                //now, we need to do this!
+
+                                //loop through all the weights
+
+                                Weight w = currentLayer.getNeuron(n).getEndWeights().get(i); // our current weight
+
+                                //let's do V first T-T
+
+                                Neuron current = currentLayer.getNeuron(n);
+                                double sum = 0;
+                                Neuron next = layers.get(l + 1).getNeuron(w.getEnd()); /// get the connecting neuron
+                                //loop through the weights of n_(l+1)
+
+                                for(int j = 0; j < next.getEndWeights().length(); j++){
+                                    // now, add the sums of all of this!
+                                    sum += w.getMultiplier() * V.getV(l,w.getEnd(),j);
+                                }
+
+                                // so now we need dZ/dW and dA/dZ
+
+                                //dA/dZ is the derivative of the activation of the end neuron
+
+                                double dATOdZ = Activation.getDerivative(((HiddenNeuron)current).getA());
+
+                                //dZ/dW is the previous neuron's activation
+
+                                Layer penultimate = layers.get(l - 1);
+                                Neuron prevNeuron = penultimate.getNeuron(w.getStart());
+                                double weightDerivative = penultimate.getType() == LayerType.INPUT ?
+                                        ((InputNeuron) prevNeuron).getInput() :
+                                        ((HiddenNeuron) prevNeuron).getA();
+
+                                //now, calculate V
+
+                                double v = dATOdZ * sum;
+                                V.setV(l,n,i,v);
+
+                                double derivative = weightDerivative * v;
+
+
+                                w.setMultiplier(w.getMultiplier() - derivative);
+                            }
+                        }
+                    }
 
                 }
             }
