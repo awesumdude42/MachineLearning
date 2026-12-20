@@ -3,7 +3,7 @@ package neurons;
 import layer.LayerType;
 
 public class BackpropNeuron {
-    private double weight;
+    private double weight; // endWeight
     private double bias;
     private LayerType type;
     private int neuronIndex;
@@ -26,27 +26,13 @@ public class BackpropNeuron {
     }
 
     /**
-     * overloaded constructor of the BackpropNeuron, used for Input and Output layers
-     * @param type the type of the neuron
+     * overloaded constructor of the BackpropNeuron, used for Output layers
      * @param neuronIndex the index of the neuron in its layer
      * @param layerIndex the index of the neuron's layer in the network
      * @param value the value of the neuron. Either a weight or bias based on the type of the neuron vector
      */
-    public BackpropNeuron(LayerType type, int neuronIndex, int layerIndex, double value){
-        switch(type){
-            case INPUT ->{
-                this.type = LayerType.INPUT;
-                this.weight = value;
-            }
-
-            case HIDDEN ->
-                throw new IllegalArgumentException("Please use the other constructor to init a HiddenNeuron");
-
-            case OUTPUT -> {
-                this.type = LayerType.OUTPUT;
-                this.bias = value;
-            }
-        }
+    public BackpropNeuron(int neuronIndex, int layerIndex, double value){
+        this.type = LayerType.OUTPUT;
 
         this.layerIndex = layerIndex;
         this.neuronIndex = neuronIndex;
@@ -54,24 +40,18 @@ public class BackpropNeuron {
 
 
     /**
-     * gets the weight of the neuron. Throws exception if the weight isn't able to be accessed
+     * gets the weight of the neuron
      * @return the weight of the neuron
      */
     public double getWeight(){
-        if(type == LayerType.OUTPUT){
-            throw new IllegalArgumentException("You cannot get the weight of an output neuron");
-        }
         return this.weight;
     }
 
     /**
-     * gets the bias of the neuron. Throws exception if the bias isn't able to be accessed
+     * gets the bias of the neuron
      * @return the bias of the neuron
      */
     public double getBias(){
-        if(type == LayerType.INPUT){
-            throw new IllegalArgumentException("You cannot get the bias of an input neuron");
-        }
         return this.bias;
     }
 
