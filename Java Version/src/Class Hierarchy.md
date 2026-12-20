@@ -119,9 +119,32 @@ The methods will be the same but with an added index of course
 
 ## ChainVector
 
-This class is a vector, but it does not extend the Vector class. This is because it fit a different purpose.
+This class is a vector, but it does not extend the Vector class. This is because it fits a different purpose.
 
 It takes a LayerVector and initializes the object so that you can just specify the indices, and it sets the multiplier
+
+
+## BackpropNeuron
+
+This neuron does not extend Neuron because otherwise, it would give more values that we need
+
+This neuron suits one purpose. To store updated weight and bias multipliers for each neuron. It utilizes the LayerType enum
+to figure out which neuron it is. It will have 2 constructors. 
+
+* BackpropNeuron(double weight, double bias,double neuronIndex, double layerIndex)
+* BackpropNeuron(LayerType type, double value, double neuronIndex, double layerIndex)
+
+
+The first one is for hidden neurons. It has a weight, bias and layerType. Because this constructor has both a weight and 
+bias, it is automatically known that the neuron is hidden.
+
+The second one is for output/input neurons. This they both only have one value, either a weight or bias. The LayerType enum
+dictates if the weight or bias of the neuron should be assigned to "value".
+
+## BackpropNeuronVector extends Vector<BackpropNeuron>
+
+This is a vector for the BackpropNeuron. This is for the vectors in the neurons.
+
 
 
 
@@ -211,7 +234,7 @@ There is one last thing to talk about. What about multiple neurons? When a weigh
 v of that neuron is dZ_((l + 1),1)/dA * v_1 + ... + dZ_((l + 1),x)/dA * v_y, where x is the index of the neuron in it's 
 vector, and y is the derivative of all of the weights. 
 
-#### The Method
+#### The Method(Stochastic)
 
 So it is great that we have all of that math and all, but how do we actually implement this into a training algorithm?
 
@@ -282,6 +305,27 @@ We already get this from earlier, so it is pretty simple to just incorporate it 
 
 One thing that has to change though, is that the weights update as soon as their gradient is found, this will interfere with
 dZ_(l + 1)/dA as the value of it is a weight.
+
+
+How can we fix this? well, essentially, the gradient vector isn't being calculated, we are calculating the gradient of each 
+individual weight and updating it immediately. So, we will need to calculate the gradient vector of the entire function
+Now, we know the problem, what is the solution?, we can create a list of lists. This lets us add two lists to the big list.
+The first list will contain the weights from the weight loop. The next list will be, you guessed it! the biases. Now, after both
+biases and weights have been added to the list, we can just loop through each list and finally update it in one final weight and bias loop.
+
+We will also make a type class that stores a weight and bias of each neuron, called a BackpropNeuron. At the current time, 
+it is not explained above, but I will outline it above after talking about a few other stuff below.
+
+#### The Method(Batch-Based)
+
+So, the batch based method. How does it work? Essentially, the math of the thing is the same. We have outlined most of the math 
+already, the main principal is how the values adjust. The idea, is to "rebrand" the adjust method to "training", and have a
+separate adjust function that just adjusts the values based on the gradient vector. The Network will have another instance
+variable added for the gradients. This will be a list of all the gradients that need to be calculated. At the end of the
+loops in the training method, it adds the full gradient to the array. Then, instead of setting the new values of the weights
+and baises of the network in the training method, we use the adjust method. Using the gradients vector, we can tell whether
+the user is using batch based or stochastic based on the length of the vector. Now, we can eliminate the need for a 
+DescentMethod enum, so we can just get rid of that!
 
 
 
