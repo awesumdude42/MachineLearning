@@ -141,6 +141,12 @@ bias, it is automatically known that the neuron is hidden.
 The second one is for output/input neurons. This they both only have one value, either a weight or bias. The LayerType enum
 dictates if the weight or bias of the neuron should be assigned to "value".
 
+
+alright, so update! I have made some changes to the constructors. Now, it only has the first constructor, because we don't
+need input neurons, and we use endweights for backprop so we dont need just a bias for the output neurons. I did kinda
+forget that weights need to be a list cus thats how neural networks work...
+
+So, I will update that now!
 ## BackpropNeuronVector extends Vector<BackpropNeuron>
 
 This is a vector for the BackpropNeuron. This is for the vectors in the neurons.
@@ -326,6 +332,17 @@ loops in the training method, it adds the full gradient to the array. Then, inst
 and baises of the network in the training method, we use the adjust method. Using the gradients vector, we can tell whether
 the user is using batch based or stochastic based on the length of the vector. Now, we can eliminate the need for a 
 DescentMethod enum, so we can just get rid of that!
+
+
+alright, so we have outlined how it works, but what about the algorithm idea. Stochastic gradient descent is really 
+easy because we just loop through the layers, then neurons, then weights, then, just update the multiplier of the weight!
+
+The issue with batch based, is that you need to get the average of EVERY weight and bias. So, how would we do that?
+
+So, we need a full gradient vector. This can just be a backpropNeuronMatrix, which stores each neuron.
+
+then, each loop, we can update the neurons by adding values of the neurons.  Then, at the end, we just divide the sum
+by the length of the gradient vector.
 
 
 

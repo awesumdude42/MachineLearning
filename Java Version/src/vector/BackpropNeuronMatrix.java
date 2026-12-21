@@ -13,14 +13,18 @@ public class BackpropNeuronMatrix extends Vector<BackpropNeuronVector>{
         super(length, objects);
     }
 
+    public static BackpropNeuronMatrix empty(){
+        return new BackpropNeuronMatrix(0);
+    }
+
 
     /**
      * @param neuronIndex the index of the neuron in the layer
      * @param layerIndex the index of the layer
      * @return the weight of the accessed neuron
      */
-    public double getWeight(int neuronIndex,int layerIndex){
-        return this.get(layerIndex).getWeight(neuronIndex);
+    public double[] getWeights(int neuronIndex,int layerIndex){
+        return this.get(layerIndex).getWeights(neuronIndex);
     }
 
 

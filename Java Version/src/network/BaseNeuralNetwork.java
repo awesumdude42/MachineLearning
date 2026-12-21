@@ -10,6 +10,8 @@ public interface BaseNeuralNetwork {
 
     void calculate(double... inputs);
 
+    void training();
+
     void adjust();
 
     void inference();

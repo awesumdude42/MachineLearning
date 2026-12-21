@@ -1,7 +1,6 @@
 package example;
 
 import layer.Layer;
-import network.DescentMethod;
 import network.TrainingNeuralNetwork;
 import neurons.Neuron;
 import vector.WeightVector;

@@ -13,6 +13,9 @@ abstract class TrainingNetworkBluerprint implements BaseNeuralNetwork{
     public abstract void calculate(double... inputs);
 
     @Override
+    public abstract void training();
+
+    @Override
     public abstract void adjust();
 
     @Override
@@ -30,6 +33,7 @@ abstract class TrainingNetworkBluerprint implements BaseNeuralNetwork{
 
     @Override
     public abstract Output getOutput();
+
 
     @Override
     public abstract boolean reachedMinima();

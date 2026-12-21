@@ -77,7 +77,17 @@ public class Vector<T> {
         vector.set(index,value);
     }
 
+    /**
+     * @return the length of the vector
+     */
     public int length(){
         return vector.size();
+    }
+
+    /**
+     * @return whether the vector is empty or not
+     */
+    public boolean isEmpty(){
+        return vector.isEmpty();
     }
 }

@@ -28,8 +28,8 @@ public class BackpropNeuronVector extends Vector<BackpropNeuron>{
      * @param index the index of the neuron to access
      * @return the weight of the accessed neuron
      */
-    public double getWeight(int index){
-        return this.get(index).getWeight();
+    public double[] getWeights(int index){
+        return this.get(index).getWeights();
     }
 
 

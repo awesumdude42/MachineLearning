@@ -3,21 +3,14 @@ package network;
 import activation.Activation;
 import layer.Layer;
 import layer.LayerType;
-import neurons.HiddenNeuron;
-import neurons.InputNeuron;
-import neurons.Neuron;
-import neurons.OutputNeuron;
-import vector.LayerVector;
-import vector.NeuronVector;
-import vector.WeightVector;
+import neurons.*;
+import vector.*;
 import weight.Weight;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
-
-    private DescentMethod method = DescentMethod.STOCHASTIC;
 
     private LayerVector layers;
 
@@ -34,6 +27,9 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
     List<Double> expectedResults;
 
     List<List<Double>> batchExpectedResults;
+
+    BackpropNeuron3d gradients;
+
 
 
     public TrainingNeuralNetwork(int... layerLengths) {
@@ -251,14 +247,14 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
 
 
     @Override
-    public void adjust() {
+    public void training() {
         if (expectedResults == null)
             throw new IllegalCallerException("Make sure you have set the expected results before calling the 'adjust'");
 
         calculateCost(); // make sure cost is up to date
-        // now there are two different things
-        //stochatic, and batch based.
-        // the method will be outlined in the class hierarchy.md file and I will "explaining" as the code is written'
+
+        BackpropNeuronMatrix gradient = BackpropNeuronMatrix.empty();
+
 
 
         //TODO add learning rate
@@ -266,7 +262,6 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
         //TODO add biases
         //TODO make everything update at the end
 
-        //we are writing stochastic code first!
 
         //3d array of the Vs
         //List<List<List<Double>>> V = new ArrayList<>(layers.length());
@@ -280,20 +275,30 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
             Layer currentLayer = layers.get(l);
             //loop through each neuron
 
+            //each layer will have a BackpropNeuronVector
+
+            BackpropNeuronVector layerGradient = BackpropNeuronVector.empty();
+
             for (int n = 0; n < currentLayer.getNeurons().length(); n++) {
 
                 //now, we need to set all of values!
                 //loop through the weights
+                // Each neuron will have its own backpropNeuron
+                BackpropNeuron trainingNeuron;
+                double[] trainingW = new double[currentLayer.getNeuron(n).getEndWeights().length()]; // weight
+                double trainingB = 0; // bias
+
+
                 for (int i = 0; i < currentLayer.getNeuron(n).getEndWeights().length(); i++) {
-                    //stochastic, so we can adjust weight right now, and store the v
-                    // calculate the v
-                    //make sure that this is output, otherwise we need other equation
+                    //make sure that currentLayer is output, otherwise we need other equation
                     if (currentLayer.getType() == LayerType.OUTPUT) {
 
                         Weight w = currentLayer.getNeuron(n).getEndWeights().get(i);
+                        //find v
                         //consists of dA/dZ * dC/dA
                         // this is the activation' times 2(A-Y)
                         //the derivative of the sigmoid is
+                        //a * (1 - a) of each neuron, calculated by the Activation class
                         OutputNeuron neuron = ((OutputNeuron) currentLayer.getNeuron(n));
                         double v = Activation.getDerivative(neuron.getA()) * (2 * (neuron.getA() - expectedResults.get(n)));
                         //add it to the V array
@@ -315,7 +320,18 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
                         double derivative = weightDerivative * v;
 
                         //now, update the weight's multiplier
-                        w.setMultiplier(w.getMultiplier() - derivative);
+
+                        trainingW[i] = w.getMultiplier() - derivative;
+
+                        //now that trainingW is set, we need to set trainingB
+
+                        //the biases are calculated pretty similar to weights.
+                        // the only difference in the equation is dZ/dW
+                        // now, it becomes dZ/dB
+                        //dZ/dB is just 1, so the equation for the output neuron is v because v is
+                        // dA/dZ * dA/dC
+
+                        trainingB = v;
 
                     } else {
                         // now we have to get the backprop of the previous layers. This is WAY more complicated
@@ -367,13 +383,179 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
 
                         double derivative = weightDerivative * v;
 
+                        trainingW[i] = w.getMultiplier() - derivative;
 
-                        w.setMultiplier(w.getMultiplier() - derivative);
+                        //trainingB is just v, because it is the entire equation except the dZ/DW
+
+                        trainingB = v;
+                    }
+                }
+
+                //after the trainingW and trainingB have been set, we can create a new BackpropNeuron
+                //check if the type of this layer is OUTPUT
+
+
+                trainingNeuron = new BackpropNeuron(n,l,trainingW,trainingB);
+                //add trainingNeuron to the layer
+
+                layerGradient.add(trainingNeuron);
+            }
+            //at the end of each layer loop, we can add the layerGradient to the entire gradient
+            gradient.add(layerGradient);
+        }
+        //after the layers are looped through, we can add the gradient to the gradients 3d array.
+        this.gradients.add(gradient);
+    }
+
+    public void adjust(){
+        //the adjust function is what actually causes the backpropagation to work properly
+        //we dont need to use the descentMethod, because it will be figured out based on the length of the gradients 3d array
+        //if the gradients 3d array is of length one, we can figure out that this is stochastic gradient descent.
+
+        //now, let's write the code for this
+
+        if(gradients.isEmpty()){
+            throw new IllegalCallerException("You cannot call the adjust method before calling the training method");
+        }
+
+        if(gradients.length() == 1) {
+            BackpropNeuronMatrix gradient = gradients.get(0);
+
+            //now that we know that this is stochastic, we can loop through every layer
+            for(int l = gradient.length() - 1; l > 0; l--){
+                BackpropNeuronVector currentBPLayer = gradient.get(l);
+                Layer currentLayer = layers.get(l);
+
+                //loop through all neurons
+                for(int n = 0; n < currentBPLayer.length(); n++){
+                    BackpropNeuron currentBPNeuron = currentBPLayer.get(l);
+                    HiddenNeuron currentNeuron = (HiddenNeuron)currentLayer.getNeuron(n);
+
+                    // set the bias of the neuron
+                    currentNeuron.setBias(currentBPNeuron.getBias());
+
+                    //now, we have set the neurons, then we need to set the weights
+
+                    for(int w = 0; w < currentBPNeuron.getWeights().length; w++){
+                        //time to update the weights!
+                        double multiplier = currentBPNeuron.getWeights()[w];
+
+                        //now, we need to set the multiplier of the current neuron's endweights
+                        currentNeuron.getEndWeights().setMultiplier(w,multiplier);
+                    }
+                }
+            }
+        }else{
+            //now, for batch based
+
+            BackpropNeuronMatrix trueGradientVector = BackpropNeuronMatrix.empty();
+
+            // so, now we need to initialize the gradient vector
+
+            for(int l = layers.length() - 1; l > 0; l--){
+                trueGradientVector.add(BackpropNeuronVector.empty());
+
+                Layer layer = layers.get(l);
+
+                for(int n = 0; n < layer.getNeurons().length(); n++){
+                    //loop through weights to init it
+                    double[] weights = new double[layer.getNeuron(n).getEndWeights().length()];
+                    for(int w = 0; w < weights.length; w++){
+                        weights[w] = 0;
+                    }
+
+                    trueGradientVector.get(l).add(new BackpropNeuron(n,l,weights,0));
+                }
+            }
+            //the trueGradientVector is now properly initialized, now, loop through each gradient and get the averages
+
+            //loop through the gradients
+
+            for(int g = 0; g < gradients.length(); g++){
+                BackpropNeuronMatrix gradient = gradients.get(g);
+
+                //now, loop through the layers
+
+                for(int l = gradient.length() - 1; l > 0; l--){
+                    BackpropNeuronVector layer = gradient.get(l);
+
+                    //loop through neurons in this layer
+
+                    for(int n = 0; n < layer.length(); n++){
+                        BackpropNeuron neuron = layer.get(n);
+
+                        //now we have our neuron, we can calculate our bias
+
+                        double newBias = trueGradientVector.getBias(n,l) + neuron.getBias();
+
+                        double[] newWeights = new double[neuron.getWeights().length];
+
+                        for(int w = 0; w < newWeights.length; w++){
+                            newWeights[w] = trueGradientVector.getWeights(n,l)[w] + neuron.getWeights()[w];
+                        }
+
+                        //now, we have set the newWeights, and newBias, we can set the sum now
+
+                        trueGradientVector.get(l).set(n, new BackpropNeuron(n,l,newWeights,newBias));
+                    }
+                }
+            }
+
+            //now, our sums have been calculated. Now, we need to calculate average!
+
+            //loop through each neuron
+
+            for(int l = trueGradientVector.length() - 1; l > 0; l--){
+                BackpropNeuronVector layer = trueGradientVector.get(l);
+                for(int n = 0; n < layer.length(); n++){
+                    BackpropNeuron neuron = layer.get(n);
+
+                    double finalBias = neuron.getBias()/gradients.length();
+
+                    double[] finalWeights = new double[neuron.getWeights().length];
+
+                    for(int w = 0; w < finalWeights.length; w++){
+                        finalWeights[w] = neuron.getWeights()[w]/gradients.length();
+                    }
+
+                    //now, finally, update the trueGradient Vector with all the correct values
+
+                    trueGradientVector.get(l).set(n,new BackpropNeuron(n,l,finalWeights,finalBias));
+                }
+            }
+
+
+            //SOOOO, our true gradient vector is finally up to date with the average values!
+
+            //now, let's update the true values of the neurons
+
+            //one final loop through the vector.
+
+            for(int l = layers.length() - 1; l > 0; l--){
+                Layer layer = layers.get(l);
+
+                //loop through the neurons in the layer
+
+                for(int n = 0; n < layer.getNeurons().length();  n ++){
+                    HiddenNeuron neuron = (HiddenNeuron) layer.getNeuron(n);
+
+                    //now, we can set the new values
+                    neuron.setBias(trueGradientVector.getBias(n,l));
+
+                    //loop through each weight
+                    for(int w = 0; w < neuron.getEndWeights().length(); w++){
+                        neuron.getEndWeights().setMultiplier(w,trueGradientVector.getWeights(n,l)[w]);
                     }
                 }
             }
         }
+        //now, the valuues have been updated, whether stochastic, or batch based, now, let's clear everything up, so
+        //that we are able to start the training loop again
+
+        clear();
     }
+
+
 
     @Override
     public void inference() {
@@ -445,20 +627,12 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
         batchCost.add(cost);
     }
 
-    public void clearCostBatch() {
+    private void clear() {
         batchCost = new ArrayList<>();
         batchExpectedResults = new ArrayList<>();
         batchOutput = OutputVector.empty();
+        gradients = BackpropNeuron3d.empty();
     }
-
-    public void setMethod(DescentMethod method) {
-        this.method = method;
-    }
-
-    public DescentMethod getMethod() {
-        return this.method;
-    }
-
 
 }
 
