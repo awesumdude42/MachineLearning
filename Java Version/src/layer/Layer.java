@@ -1,6 +1,7 @@
 package layer;
 
 import activation.Activation;
+import activation.Activator;
 import neurons.HiddenNeuron;
 import neurons.InputNeuron;
 import neurons.Neuron;
@@ -13,6 +14,7 @@ public class Layer {
 
     private NeuronVector neurons;
     private LayerType type;
+    private Activator activationMethod;
 
 
     /**
@@ -25,6 +27,7 @@ public class Layer {
 
         this.type = type;
         this.neurons = neurons;
+        this.activationMethod = Activator.RELU;//default
     }
 
 
@@ -273,6 +276,18 @@ public class Layer {
             //set Z of current neuron
             ((HiddenNeuron) neuron).setZ(weightedSum);
         }//repeat for every neuron in the layer
+    }
+
+    public void setActivationMethod(Activator activationMethod){
+        this.activationMethod = activationMethod;
+        //set activation methods of the all neurons
+        for(int n = neurons.length() - 1; n > 0; n--){
+            ((HiddenNeuron)neurons.get(n)).setActivationMethod(activationMethod);
+        }
+    }
+
+    public Activator getActivationMethod(){
+        return this.activationMethod;
     }
 
 }

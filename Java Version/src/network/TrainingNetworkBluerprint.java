@@ -1,8 +1,7 @@
 package network;
 
+import activation.Activator;
 import layer.Layer;
-
-import java.util.List;
 
 abstract class TrainingNetworkBluerprint implements BaseNeuralNetwork{
 
@@ -38,5 +37,11 @@ abstract class TrainingNetworkBluerprint implements BaseNeuralNetwork{
     @Override
     public abstract boolean reachedMinima();
 
+    @Override
     public abstract double getCost();
+
+    public abstract void setActivationMethod(Activator method);
+
+    @Override
+    public abstract Activator getActivationMethod();
 }

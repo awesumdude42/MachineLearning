@@ -1,6 +1,7 @@
 package network;
 
 import activation.Activation;
+import activation.Activator;
 import layer.Layer;
 import layer.LayerType;
 import neurons.*;
@@ -30,6 +31,8 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
 
     BackpropNeuron3d gradients;
 
+    Activator activationMethod;
+
 
 
     public TrainingNeuralNetwork(int... layerLengths) {
@@ -41,6 +44,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
         batchOutput = OutputVector.empty();
         batchExpectedResults = new ArrayList<>();
         this.queries = 0;
+        activationMethod = Activator.RELU;
 
         //rewriting the constructor with a bunch of comments to make sure everything is right
 
@@ -300,7 +304,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
                         //the derivative of the sigmoid is
                         //a * (1 - a) of each neuron, calculated by the Activation class
                         OutputNeuron neuron = ((OutputNeuron) currentLayer.getNeuron(n));
-                        double v = Activation.getDerivative(neuron.getA()) * (2 * (neuron.getA() - expectedResults.get(n)));
+                        double v = Activation.getDerivative(neuron.getA(),activationMethod) * (2 * (neuron.getA() - expectedResults.get(n)));
                         //add it to the V array
                         V.setV(l, n, i, v);
                         //now let's update the value of the weight
@@ -366,7 +370,7 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
 
                         //dA/dZ is the derivative of the activation of the end neuron
 
-                        double dATOdZ = Activation.getDerivative(((HiddenNeuron) current).getA());
+                        double dATOdZ = Activation.getDerivative(((HiddenNeuron) current).getA(),activationMethod);
 
                         //dZ/dW is the previous neuron's activation
 
@@ -591,6 +595,9 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
     public Output getOutput() {
         return latestOutput;
     }
+    public Output getOutput(int index){
+        return batchOutput.get(index);
+    }
 
     //not implemented yet
     @Override
@@ -634,6 +641,19 @@ public class TrainingNeuralNetwork extends TrainingNetworkBluerprint {
         gradients = BackpropNeuron3d.empty();
     }
 
+
+    @Override
+    public Activator getActivationMethod() {
+        return activationMethod;
+    }
+
+    @Override
+    public void setActivationMethod(Activator method) {
+        this.activationMethod = method;
+        for(int l = layers.length() - 1; l > 0; l--){
+            layers.get(l).setActivationMethod(activationMethod);
+        }
+    }
 }
 
 

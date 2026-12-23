@@ -1,12 +1,14 @@
 package neurons;
 
 import activation.Activation;
+import activation.Activator;
 import vector.WeightVector;
 
 public class HiddenNeuron extends Neuron {
 
     public double Z;
     public double A;
+    private Activator activationMethod;
 
     private double bias;
 
@@ -19,6 +21,7 @@ public class HiddenNeuron extends Neuron {
      */
     public HiddenNeuron(WeightVector start, WeightVector end) {
         super(start, end);
+        activationMethod = Activator.RELU;
         this.Z = Math.random();
 
         bias = Math.random();
@@ -60,7 +63,7 @@ public class HiddenNeuron extends Neuron {
      * from the Activation class
      */
     public void activate(){
-        this.A = Activation.activate(this.Z);
+        this.A = Activation.activate(this.Z,this.activationMethod);
     }
 
 
@@ -86,6 +89,14 @@ public class HiddenNeuron extends Neuron {
 
     public void setA(double A){
         this.A = A;
+    }
+
+    public void setActivationMethod(Activator activationMethod){
+        this.activationMethod = activationMethod;
+    }
+
+    public Activator getActivationMethod(){
+        return this.activationMethod;
     }
 
 }

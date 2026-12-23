@@ -345,5 +345,11 @@ then, each loop, we can update the neurons by adding values of the neurons.  The
 by the length of the gradient vector.
 
 
+#### ActivationMethod
+
+Now, we are going to make the activationMethod a local variable. This involves adding methods to layers and neurons.
+
+
+
 
 

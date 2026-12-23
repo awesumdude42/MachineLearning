@@ -1,5 +1,7 @@
 package network;
 
+import activation.Activation;
+import activation.Activator;
 import layer.Layer;
 
 import java.util.List;
@@ -30,5 +32,8 @@ public interface BaseNeuralNetwork {
 
     double getCost();
 
+    Activator getActivationMethod();
+
+    void setActivationMethod(Activator method);
 
 }
